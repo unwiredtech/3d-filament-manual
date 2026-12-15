@@ -10,6 +10,15 @@ A static website with print settings for Bambu Lab printers and Bambu filament.
 
 The settings come from the Bambu Studio presets. They have not all been test-printed, so check a new material with a small print first.
 
+## Disclaimer
+
+- **Not affiliated with Bambu Lab.** This is an independent, unofficial guide. "Bambu Lab", "Bambu Studio" and printer names belong to their owners.
+- **Use at your own risk.** The settings are provided as is, with no warranty. The authors are not liable for failed prints, wasted filament, damaged printers or parts, injury, or any other loss from using this guide. Always check with a small test print and follow the instructions from Bambu Lab and your filament maker, especially for high-temperature materials.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ## Files
 
 | Path | What it is |
