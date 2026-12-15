@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bambu Lab A1 – PLA & PETG-HF Manual</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      color: #222;
+    }
+    h1, h2, h3 {
+      margin-top: 1.4em;
+      margin-bottom: 0.4em;
+    }
+    h1 {
+      text-align: center;
+      text-transform: uppercase;
+      font-size: 24px;
+      letter-spacing: 0.08em;
+    }
+    h2 {
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 4px;
+    }
+    table {
+      border-collapse: collapse;
+      margin: 8px 0 16px 0;
+      width: 100%;
+      max-width: 700px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+    th {
+      background: #f3f3f3;
+      text-align: left;
+    }
+    ul {
+      margin-top: 0;
+    }
+    .section {
+      page-break-inside: avoid;
+      margin-bottom: 24px;
+    }
+    .note {
+      font-size: 12px;
+      color: #555;
+    }
+    .highlight {
+      font-weight: 600;
+    }
+    .two-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .two-col > div {
+      flex: 1 1 280px;
+      min-width: 260px;
+    }
+    @media print {
+      body { margin: 12mm; }
+      a::after { content: ""; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Bambu Lab A1 – PLA &amp; PETG-HF Tuning Manual</h1>
+  <p class="note">
+    Printer: Bambu Lab A1 (0.4&nbsp;mm nozzle).<br />
+    These values are meant as a practical starting point for high quality,
+    low stringing and good bed adhesion.
+  </p>
+
+  <!-- PLA SECTION -->
+  <div class="section">
+    <h2>1. PLA – High Quality, Low Stringing</h2>
+
+    <h3>1.1 Goals</h3>
+    <ul>
+      <li>Strong and reliable adhesion on <span class="highlight">Textured PEI</span>.</li>
+      <li>Low stringing and clean travel moves.</li>
+      <li>Smooth walls and sharp corners.</li>
+    </ul>
+
+    <h3>1.2 Temperatures</h3>
+    <table>
+      <tr><th>Setting</th><th>Value</th><th>Notes</th></tr>
+      <tr>
+        <td>Nozzle temperature</td>
+        <td>200&nbsp;°C (max 205&nbsp;°C)</td>
+        <td>Lower temps reduce stringing.</td>
+      </tr>
+      <tr>
+        <td>Bed – Textured PEI (initial)</td>
+        <td>70&nbsp;°C</td>
+        <td>Improves first layer grip.</td>
+      </tr>
+      <tr>
+        <td>Bed – Textured PEI (other layers)</td>
+        <td>65&nbsp;°C</td>
+        <td>Prevents warping and early release.</td>
+      </tr>
+      <tr>
+        <td>First layer flow</td>
+        <td>102&nbsp;%</td>
+        <td>Extra squish for adhesion.</td>
+      </tr>
+    </table>
+
+    <p class="note">
+      Optional: adjust Z-offset slightly negative (around −0.02&nbsp;mm to −0.05&nbsp;mm)
+      if the first layer is not fully squished. See section 4 for how to adjust Z-offset
+      on the printer.
+    </p>
+
+    <h3>1.3 Retraction &amp; Anti-Stringing</h3>
+    <ul>
+      <li>Enable <strong>Setting Overrides &rarr; Retraction</strong> for PLA.</li>
+      <li><strong>Retraction length:</strong> 0.8–1.2&nbsp;mm</li>
+      <li><strong>Retraction speed:</strong> 40–45&nbsp;mm/s</li>
+      <li><strong>Wipe while retracting:</strong> ON</li>
+      <li><strong>Retract when change layer:</strong> ON</li>
+      <li><strong>Long retraction when cut:</strong> OFF</li>
+    </ul>
+
+    <h3>1.4 Cooling (PLA)</h3>
+    <ul>
+      <li><strong>Keep fan always on:</strong> ON</li>
+      <li><strong>Part cooling fan:</strong> 60–100&nbsp;% (auto; allow 100&nbsp;% on small layers and overhangs)</li>
+      <li><strong>Auxiliary fan:</strong> 100&nbsp;%</li>
+      <li>Leave the first layer slower rather than limiting fan too much.</li>
+    </ul>
+
+    <h3>1.5 Speeds &amp; Acceleration</h3>
+    <table>
+      <tr><th>Feature</th><th>Speed</th></tr>
+      <tr><td>Outer wall</td><td>120&nbsp;mm/s</td></tr>
+      <tr><td>Inner wall</td><td>200–250&nbsp;mm/s</td></tr>
+      <tr><td>Small perimeters</td><td>25–40&nbsp;mm/s</td></tr>
+      <tr><td>Sparse infill</td><td>300&nbsp;mm/s (max)</td></tr>
+      <tr><td>Top surface</td><td>150&nbsp;mm/s</td></tr>
+      <tr><td>Travel</td><td>700&nbsp;mm/s</td></tr>
+      <tr><td>Printing acceleration</td><td>3000–3500&nbsp;mm/s²</td></tr>
+    </table>
+
+    <h3>1.6 Line Width &amp; Layer Quality</h3>
+    <ul>
+      <li><strong>Layer height:</strong> 0.12&nbsp;mm</li>
+      <li><strong>Initial layer height:</strong> 0.20&nbsp;mm</li>
+      <li><strong>Default line width:</strong> 0.42&nbsp;mm</li>
+      <li><strong>Outer wall:</strong> 0.42&nbsp;mm</li>
+      <li><strong>Inner wall:</strong> 0.45&nbsp;mm</li>
+      <li><strong>Top surface:</strong> 0.42&nbsp;mm</li>
+      <li><strong>Infill:</strong> 0.45&nbsp;mm</li>
+      <li><strong>Resolution:</strong> 0.08&nbsp;mm (slicer resolution; smaller = finer detail)</li>
+    </ul>
+
+    <h3>1.7 Seams &amp; Corners</h3>
+    <ul>
+      <li><strong>Seam position:</strong> Back (or aligned to an edge)</li>
+      <li><strong>Smart scarf seam application:</strong> ON</li>
+      <li><strong>Scarf steps:</strong> 5–7 (instead of 10)</li>
+      <li><strong>Scarf application angle threshold:</strong> 155°</li>
+      <li><strong>Avoid crossing walls:</strong> ON</li>
+      <li><strong>Avoid crossing wall – Includes support:</strong> ON</li>
+      <li><strong>Smooth speed discontinuity area:</strong> ON, coefficient 80</li>
+    </ul>
+
+    <h3>1.8 Adhesion Extras</h3>
+    <ul>
+      <li><strong>Brim width:</strong> 3–5&nbsp;mm for small or tall parts.</li>
+      <li><strong>Brim–object gap:</strong> 0.1&nbsp;mm</li>
+      <li>Keep plate clean (warm water + mild detergent), avoid fingerprints.</li>
+    </ul>
+  </div>
+
+  <!-- PETG SECTION -->
+  <div class="section">
+    <h2>2. PETG-HF – Strong, Clean Walls, Minimal Stringing</h2>
+
+    <h3>2.1 Goals</h3>
+    <ul>
+      <li>Strong adhesion without fusing to textured plate.</li>
+      <li>Controlled stringing (PETG naturally strings a lot).</li>
+      <li>Smooth walls and good overhangs.</li>
+    </ul>
+
+    <h3>2.2 Temperatures</h3>
+    <table>
+      <tr><th>Setting</th><th>Value</th><th>Notes</th></tr>
+      <tr>
+        <td>Nozzle temperature</td>
+        <td>260&nbsp;°C (start)</td>
+        <td>Drop to 255&nbsp;°C if stringing is heavy.</td>
+      </tr>
+      <tr>
+        <td>Bed – Textured PEI (initial)</td>
+        <td>70&nbsp;°C</td>
+        <td>Do not exceed 75&nbsp;°C.</td>
+      </tr>
+      <tr>
+        <td>Bed – Textured PEI (other layers)</td>
+        <td>65&nbsp;°C</td>
+        <td>Reduces risk of fusing to plate.</td>
+      </tr>
+      <tr>
+        <td>Flow ratio</td>
+        <td>1.05</td>
+        <td>Compensates for PETG-HF thickness.</td>
+      </tr>
+    </table>
+
+    <h3>2.3 Cooling (PETG)</h3>
+    <ul>
+      <li><strong>First 3 layers fan:</strong> 0&nbsp;%</li>
+      <li><strong>Part cooling fan (general):</strong> 20&nbsp;%</li>
+      <li><strong>Max for overhangs / bridges:</strong> up to 40&nbsp;%</li>
+      <li><strong>Auxiliary fan:</strong> OFF</li>
+      <li>Allow a minimum layer time of about 3&nbsp;s to avoid soft corners.</li>
+    </ul>
+
+    <h3>2.4 Retraction &amp; Wiping</h3>
+    <ul>
+      <li><strong>Retraction length:</strong> 0.6&nbsp;mm</li>
+      <li><strong>Retraction speed:</strong> 25&nbsp;mm/s</li>
+      <li><strong>Wipe while retracting:</strong> ON</li>
+      <li><strong>Z-hop on retract:</strong> OFF</li>
+      <li><strong>Retract on layer change:</strong> ON</li>
+      <li>Keep “smooth speed discontinuity area” ON with coefficient 80.</li>
+    </ul>
+
+    <h3>2.5 Speeds &amp; Acceleration</h3>
+    <table>
+      <tr><th>Feature</th><th>Speed</th></tr>
+      <tr><td>Outer wall</td><td>80&nbsp;mm/s</td></tr>
+      <tr><td>Inner wall</td><td>150&nbsp;mm/s</td></tr>
+      <tr><td>Sparse infill</td><td>180–220&nbsp;mm/s</td></tr>
+      <tr><td>Top surfaces</td><td>60–80&nbsp;mm/s</td></tr>
+      <tr><td>Travel</td><td>350&nbsp;mm/s</td></tr>
+    </table>
+
+    <h3>2.6 Line Width &amp; Layer Settings</h3>
+    <ul>
+      <li><strong>Layer height:</strong> 0.20&nbsp;mm (0.16&nbsp;mm for finer parts)</li>
+      <li><strong>Initial layer height:</strong> 0.22&nbsp;mm</li>
+      <li><strong>Initial layer line width:</strong> 120&nbsp;%</li>
+      <li><strong>Outer wall line width:</strong> 0.45&nbsp;mm</li>
+      <li><strong>Inner wall line width:</strong> 0.48&nbsp;mm</li>
+      <li><strong>Top surface line width:</strong> 0.42&nbsp;mm</li>
+      <li><strong>Infill line width:</strong> 0.48&nbsp;mm</li>
+    </ul>
+
+    <h3>2.7 Adhesion &amp; Z-Offset (PETG)</h3>
+    <ul>
+      <li><strong>Brim width:</strong> 5–6&nbsp;mm</li>
+      <li><strong>Brim–object gap:</strong> 0.1&nbsp;mm</li>
+      <li><strong>Z-offset:</strong> slightly positive, around +0.02&nbsp;mm to +0.05&nbsp;mm,
+        to avoid over-squishing and welding to plate. See section 4 for how to adjust Z-offset.</li>
+      <li>Clean plate with warm water and a small amount of detergent; avoid glue unless
+        you deliberately want a release layer.</li>
+    </ul>
+
+    <h3>2.8 Seams, Corners &amp; Other Advanced Options</h3>
+    <div class="two-col">
+      <div>
+        <h4>Seams &amp; Walls</h4>
+        <ul>
+          <li><strong>Seam position:</strong> Back / aligned.</li>
+          <li><strong>Random seam:</strong> AVOID for PETG (causes scattered blobs).</li>
+          <li><strong>Ironing:</strong> OFF (PETG irons poorly).</li>
+          <li><strong>Elephant foot compensation:</strong> 0.15&nbsp;mm.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pathing &amp; Travel</h4>
+        <ul>
+          <li><strong>Avoid crossing walls:</strong> ON.</li>
+          <li><strong>Avoid crossing wall – Includes supports:</strong> ON.</li>
+          <li><strong>Minimum layer time:</strong> ~3&nbsp;s.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>3. Quick Troubleshooting</h2>
+    <ul>
+      <li><strong>Poor adhesion (PLA or PETG):</strong> clean plate, adjust Z-offset, add brim, verify bed temps above.</li>
+      <li><strong>First layer has gaps between lines:</strong> lower Z-offset by −0.02&nbsp;mm steps, increase first-layer line width / flow, and slow the first layer.</li>
+      <li><strong>Stringing:</strong> lower nozzle temp by 5&nbsp;°C, reduce retraction speed (PETG), ensure fan is not too low for PLA.</li>
+      <li><strong>Rounded or bulging corners:</strong> lower acceleration, reduce outer-wall speed.</li>
+      <li><strong>PETG sticking too hard:</strong> lower bed temp 5&nbsp;°C, increase Z-offset slightly, let plate cool fully before removal.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>4. Z-Offset Adjustment on Bambu Lab A1</h2>
+
+    <h3>4.1 What Z-Offset Does</h3>
+    <ul>
+      <li>Z-offset shifts the nozzle up or down relative to the bed.</li>
+      <li><strong>Too high:</strong> first layer lines do not touch, you see gaps.</li>
+      <li><strong>Too low:</strong> nozzle drags, lines are very shiny, edges mushroom (elephant foot).</li>
+      <li><strong>Just right:</strong> lines lightly merge into each other, forming a smooth, even sheet.</li>
+    </ul>
+
+    <h3>4.2 Where to Find Z-Offset on the A1</h3>
+    <ol>
+      <li>Start any print (a small first-layer test is ideal).</li>
+      <li>While it is printing the first layer, on the printer screen go to:<br />
+          <strong>Home &rarr; Control &rarr; Tune</strong></li>
+      <li>Inside the <strong>Tune</strong> menu you will see:<br />
+          <code>Z-offset  +0.00&nbsp;mm</code> (or a similar value).</li>
+    </ol>
+
+    <h3>4.3 How to Adjust Z-Offset During a Print</h3>
+    <ul>
+      <li>Use the <strong>− (minus)</strong> button to move the nozzle closer to the bed.<br />
+          This is useful when you see <em>gaps between the lines</em>.</li>
+      <li>Use the <strong>+ (plus)</strong> button to move the nozzle farther from the bed.<br />
+          This is useful when the nozzle is dragging or the first layer is over-squished.</li>
+      <li>Adjust in small steps, typically <strong>0.01–0.02&nbsp;mm</strong> at a time.</li>
+      <li>Watch the lines as you adjust:
+        <ul>
+          <li>If they are separate with tiny gaps → tap <strong>−</strong> until they just touch.</li>
+          <li>If edges bulge or look smeared → tap <strong>+</strong> slightly.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>4.4 Typical Starting Ranges</h3>
+    <ul>
+      <li><strong>PLA on textured PEI:</strong> often ends up around −0.02&nbsp;mm to −0.05&nbsp;mm from the auto-calibrated value.</li>
+      <li><strong>PETG on textured PEI:</strong> often slightly higher than PLA, e.g. +0.00&nbsp;mm to +0.05&nbsp;mm, to avoid welding to the plate.</li>
+      <li>Every plate and printer is a bit different, so tune while watching the first layer.</li>
+    </ul>
+
+    <p class="note">
+      Tip: keep a small “first-layer test” model in Bambu Studio. Whenever you change plates
+      or filament, run the test and adjust Z-offset until the bottom looks perfect, then use
+      that value for your normal prints.
+    </p>
+  </div>
+<script>
+if (window !== window.top) window.addEventListener('pageshow', () => window.parent.postMessage({ page: location.href }, '*'));
+</script>
+</body>
+</html>

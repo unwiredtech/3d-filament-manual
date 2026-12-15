@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bambu Lab A1 – PETG-CF (Carbon Fiber) Manual</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+           margin: 0; line-height: 1.5; color: #222; }
+    .container { max-width: 1440px; margin: 0 auto; padding: 24px; }
+    h1, h2, h3, h4 { margin-top: 1.2em; margin-bottom: 0.4em; }
+    h1 { text-align: center; text-transform: uppercase; font-size: 24px; letter-spacing: 0.08em; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+    table { border-collapse: collapse; margin: 6px 0 16px 0; width: 100%; max-width: 780px; }
+    th, td { border: 1px solid #ddd; padding: 6px 8px; font-size: 13px; }
+    th { background: #f3f3f3; text-align: left; }
+    .note { font-size: 12px; color: #555; }
+    .warning { background: #f8d7da; border: 1px solid #dc3545; padding: 12px; margin: 12px 0; border-radius: 4px; }
+    .diff { background: #e7f3ff; }
+
+    /* Navigation Styles */
+    .nav-bar { background: #2d3748; padding: 12px 20px;
+               display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+    .nav-bar a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 4px;
+                 font-size: 13px; transition: background 0.2s; }
+    .nav-bar a:hover { background: rgba(255,255,255,0.1); }
+    .nav-bar .home { background: #667eea; font-weight: 600; }
+    .nav-bar .compare { background: #f56565; font-weight: 600; }
+    .nav-divider { color: #718096; margin: 0 5px; }
+
+    @media (max-width: 1024px) { .container { max-width: 960px; } }
+    @media print { body { margin: 12mm; } .nav-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <a href="index.html" class="home">🏠 Home</a>
+    <a href="comparison.html" class="compare">📊 Compare All</a>
+    <span class="nav-divider">|</span>
+    <a href="PLA-Standard.html">PLA Standard</a>
+    <a href="PLA-Matte.html">PLA Matte</a>
+    <a href="PLA-Lite.html">PLA Lite</a>
+    <a href="PLA-HF.html">PLA-HF</a>
+    <a href="PLA-CF.html">PLA-CF</a>
+    <span class="nav-divider">|</span>
+    <a href="PETG-Generic.html">PETG</a>
+    <a href="PETG-HF-Settings.html">PETG-HF</a>
+    <a href="PETG-CF.html">PETG-CF</a>
+  </nav>
+
+  <div class="container">
+  <h1>Bambu Lab A1 – PETG-CF (Carbon Fiber) Manual</h1>
+  <p class="note">
+    Printer: <strong>Bambu Lab A1</strong>, Textured PEI plate.<br />
+    Material: <strong>PETG-CF (Carbon Fiber reinforced PETG)</strong> – combines PETG toughness with CF stiffness.
+  </p>
+
+  <div class="warning">
+    <strong>⚠️ IMPORTANT – HARDENED NOZZLE REQUIRED</strong><br />
+    PETG-CF is highly abrasive due to carbon fiber particles. <strong>Use only with a hardened steel or wear-resistant nozzle</strong> (0.4&nbsp;mm or 0.6&nbsp;mm recommended). Standard brass nozzles will wear out quickly.
+  </div>
+
+  <!-- FILAMENT SETTINGS -->
+  <h2>1. PETG-CF Filament Settings</h2>
+
+  <h3>1.1 Filament tab → Basic information</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr><td>Type</td><td>PETG</td><td>Carbon Fiber reinforced variant.</td></tr>
+    <tr><td>Diameter</td><td>1.75&nbsp;mm</td><td>Standard.</td></tr>
+    <tr class="diff"><td>Flow ratio</td><td>0.98–1.00</td><td>CF-PETG often needs slightly less flow.</td></tr>
+    <tr class="diff"><td>Density</td><td>1.40&nbsp;g/cm³</td><td>Higher than standard PETG due to CF.</td></tr>
+    <tr><td>Shrinkage</td><td>100&nbsp;%</td><td>Excellent dimensional stability.</td></tr>
+    <tr><td>Velocity Adaptation Factor</td><td>1</td><td>Standard.</td></tr>
+  </table>
+
+  <h3>1.2 Filament tab → Print temperature</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Recommended nozzle temperature (min)</td><td>245&nbsp;°C</td><td>CF-PETG standard temp.</td></tr>
+    <tr class="diff"><td>Recommended nozzle temperature (max)</td><td>255&nbsp;°C</td><td>Use if layers split.</td></tr>
+    <tr><td>First layer nozzle</td><td>245&nbsp;°C</td><td>Good adhesion temperature.</td></tr>
+    <tr><td>Textured PEI Plate – initial layer</td><td>75&nbsp;°C</td><td>Strong grip for CF-PETG.</td></tr>
+    <tr><td>Textured PEI Plate – other layers</td><td>70&nbsp;°C</td><td>Maintains adhesion, aids release after cooling.</td></tr>
+  </table>
+
+  <h3>1.3 Cooling tab</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Special cooling – first layers</td><td>3 layers @ 0&nbsp;% fan</td><td>Extra adhesion time for PETG-CF.</td></tr>
+    <tr class="diff"><td>Min fan speed threshold</td><td>0–10&nbsp;%</td><td>Very minimal background fan.</td></tr>
+    <tr class="diff"><td>Max fan speed threshold</td><td>30&nbsp;%</td><td>PETG-CF dislikes high airflow.</td></tr>
+    <tr><td>Keep fan always on</td><td>ON</td><td>But very low speed.</td></tr>
+    <tr><td>Slow printing down for better layer cooling</td><td>ON</td><td>Important for overhangs.</td></tr>
+    <tr><td>Auxiliary part cooling fan</td><td>0&nbsp;%</td><td>Aux fan OFF for PETG-CF.</td></tr>
+  </table>
+
+  <h3>1.4 Setting Overrides tab → Retraction</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr><td>Length</td><td>1.2&nbsp;mm</td><td>Standard for PETG.</td></tr>
+    <tr><td>Retraction speed</td><td>30&nbsp;mm/s</td><td>Moderate speed.</td></tr>
+    <tr><td>Retract when change layer</td><td>ON</td><td>Prevents blobs.</td></tr>
+    <tr><td>Wipe while retracting</td><td>ON</td><td>Cleans nozzle.</td></tr>
+    <tr><td>Wipe distance</td><td>2&nbsp;mm</td><td>Pressure relief.</td></tr>
+    <tr><td>Long retraction when cut</td><td>ON, 18&nbsp;mm</td><td>For filament cuts (AMS).</td></tr>
+  </table>
+
+  <!-- PROCESS SETTINGS -->
+  <h2>2. PETG-CF Process Settings</h2>
+  <p class="note">
+    PETG-CF combines the toughness of PETG with the rigidity and low-warp properties of carbon fiber.
+    Use moderate speeds to reduce nozzle wear.
+  </p>
+
+  <h3>2.1 QUALITY tab</h3>
+  <h4>Layer height</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Layer height</td><td>0.20&nbsp;mm</td><td>Standard for CF materials.</td></tr>
+    <tr><td>Initial layer height</td><td>0.22&nbsp;mm</td><td>Good first layer.</td></tr>
+  </table>
+
+  <h4>Line width</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Default</td><td>0.45&nbsp;mm</td></tr>
+    <tr><td>Initial layer</td><td>0.52&nbsp;mm</td></tr>
+    <tr><td>Outer wall</td><td>0.45&nbsp;mm</td></tr>
+    <tr><td>Inner wall</td><td>0.48&nbsp;mm</td></tr>
+    <tr><td>Top surface</td><td>0.42&nbsp;mm</td></tr>
+    <tr><td>Sparse infill</td><td>0.48&nbsp;mm</td></tr>
+    <tr><td>Internal solid infill</td><td>0.45&nbsp;mm</td></tr>
+    <tr><td>Support</td><td>0.42&nbsp;mm</td></tr>
+  </table>
+
+  <h3>2.2 SPEED tab – Moderate speeds for PETG-CF</h3>
+  <h4>Initial layer speed</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Initial layer</td><td>25&nbsp;mm/s</td></tr>
+    <tr><td>Initial layer infill</td><td>50&nbsp;mm/s</td></tr>
+  </table>
+
+  <h4>Other layers speed</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Outer wall</td><td>80–100&nbsp;mm/s</td><td>Moderate for PETG-CF quality and wear reduction.</td></tr>
+    <tr class="diff"><td>Inner wall</td><td>150–170&nbsp;mm/s</td><td>Moderate inner wall speed.</td></tr>
+    <tr><td>Small perimeters</td><td>50&nbsp;%</td><td>Slow small features.</td></tr>
+    <tr><td>Small perimeter threshold</td><td>0&nbsp;mm</td><td>Default.</td></tr>
+    <tr class="diff"><td>Sparse infill</td><td>200–230&nbsp;mm/s</td><td>Moderate infill speed.</td></tr>
+    <tr class="diff"><td>Internal solid infill</td><td>120–150&nbsp;mm/s</td><td>Moderate solid infill.</td></tr>
+    <tr><td>Vertical shell speed</td><td>80&nbsp;%</td><td>Percentage of outer wall.</td></tr>
+    <tr class="diff"><td>Top surface</td><td>70–80&nbsp;mm/s</td><td>Slower for better matte finish.</td></tr>
+    <tr><td>Slow down for overhangs</td><td>ON</td><td>Important for quality.</td></tr>
+    <tr class="diff"><td>Bridge</td><td>30–40&nbsp;mm/s</td><td>Slower for PETG-CF rigidity.</td></tr>
+    <tr><td>Gap infill</td><td>150&nbsp;mm/s</td><td>Moderate gap filling.</td></tr>
+    <tr><td>Support</td><td>100–120&nbsp;mm/s</td><td>Moderate support speed.</td></tr>
+    <tr><td>Support interface</td><td>60&nbsp;mm/s</td><td>Standard interface speed.</td></tr>
+  </table>
+
+  <h4>Travel speed</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Travel</td><td>300–350&nbsp;mm/s</td></tr>
+  </table>
+
+  <h4>Acceleration</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Normal printing</td><td>2500–3000&nbsp;mm/s²</td><td>Moderate for PETG-CF.</td></tr>
+    <tr><td>Travel</td><td>4000–5000&nbsp;mm/s²</td><td>Standard.</td></tr>
+    <tr><td>Initial layer travel</td><td>4000–5000&nbsp;mm/s²</td><td>Standard.</td></tr>
+    <tr><td>Initial layer</td><td>300&nbsp;mm/s²</td><td>Standard.</td></tr>
+    <tr class="diff"><td>Outer wall</td><td>2000&nbsp;mm/s²</td><td>Reduced for quality and wear.</td></tr>
+    <tr class="diff"><td>Inner wall</td><td>2500&nbsp;mm/s²</td><td>Moderate acceleration.</td></tr>
+    <tr><td>Top surface</td><td>1500&nbsp;mm/s²</td><td>Standard for quality.</td></tr>
+    <tr><td>Sparse infill</td><td>4000&nbsp;mm/s²</td><td>Standard.</td></tr>
+  </table>
+
+  <h3>2.3 STRENGTH tab</h3>
+  <h4>Walls</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Wall loops</td><td>3</td><td>Extra wall for PETG-CF strength.</td></tr>
+    <tr><td>Detect thin wall</td><td>ON</td><td>Important for CF.</td></tr>
+  </table>
+
+  <h4>Top / bottom shells</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Top shell layers</td><td>5</td></tr>
+    <tr><td>Bottom shell layers</td><td>5</td></tr>
+  </table>
+
+  <h4>Sparse infill</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Sparse infill density</td><td>25&nbsp;%</td><td>Higher for structural PETG-CF parts.</td></tr>
+    <tr><td>Sparse infill pattern</td><td>Gyroid or Grid</td><td>Strong patterns for CF.</td></tr>
+  </table>
+
+  <h3>2.4 SUPPORT and OTHERS tabs</h3>
+  <p>
+    You can reuse the support / others settings from the PETG-HF manual. Keep:
+    <strong>Brim width ~5&nbsp;mm</strong>, <strong>Top Z distance 0.12&nbsp;mm</strong>,
+    <strong>Avoid crossing wall ON</strong>.
+  </p>
+
+  <!-- BABY STEP -->
+  <h2>3. Baby Step for PETG-CF</h2>
+  <p>
+    PETG-CF has excellent first layer adhesion with minimal warping.
+  </p>
+  <ol>
+    <li>Start a print and wait for levelling, wiping and purge line.</li>
+    <li>When the <strong>first real layer</strong> starts, tap the
+        <strong>bottom-right sliders icon</strong> on the A1 screen.</li>
+    <li>Open <strong>Baby Step</strong> (shows e.g. <code>+0.00&nbsp;mm</code>).</li>
+    <li>Tap <strong>−</strong> to move nozzle closer (fix gaps).</li>
+    <li>Tap <strong>+</strong> to move nozzle away (fix over-squish / dragging).</li>
+    <li>Adjust in 0.01–0.02&nbsp;mm steps until lines just fuse smoothly.</li>
+  </ol>
+  <p class="note">
+    Typical range for PETG-CF on Textured PEI: about 0.00 to −0.02&nbsp;mm from auto calibration.
+    PETG-CF adheres very well.
+  </p>
+
+  <h2>4. PETG-CF Specific Notes</h2>
+  <ul>
+    <li><strong>⚠️ Hardened Nozzle Required:</strong> Absolutely essential – use hardened steel nozzle only. Brass will wear very rapidly.</li>
+    <li><strong>Best of Both Worlds:</strong> Combines PETG's impact resistance and chemical resistance with CF's dimensional stability and stiffness.</li>
+    <li><strong>Dimensional Stability:</strong> Excellent – virtually no warping. Superior to standard PETG.</li>
+    <li><strong>Surface Finish:</strong> Matte dark gray/black with visible carbon fiber texture. Professional appearance.</li>
+    <li><strong>Strength Profile:</strong> More rigid than standard PETG, less flexible. Better heat resistance (~85-90°C vs 80°C for standard PETG).</li>
+    <li><strong>Layer Adhesion:</strong> Excellent when printed at correct temperature (245-255°C). Layers bond very well.</li>
+    <li><strong>Minimal Cooling:</strong> Like all PETG, keep fan speeds low (0-30%). Too much cooling causes layer adhesion issues.</li>
+    <li><strong>Stringing:</strong> Similar to standard PETG – can string if retraction not tuned properly. Temperature control is key.</li>
+    <li><strong>Bed Adhesion:</strong> Excellent on textured PEI. May adhere too well on smooth surfaces. Let bed cool before removal.</li>
+    <li><strong>Nozzle Cleaning:</strong> Regularly check for CF particle buildup. Perform cold pulls between spools or if you notice quality issues.</li>
+    <li><strong>Flow Calibration:</strong> Start with 0.98–1.00 flow ratio. PETG-CF often needs slightly less than standard PETG.</li>
+    <li><strong>Applications:</strong> Functional parts requiring chemical resistance, impact resistance, and dimensional accuracy. Tool handles, jigs, fixtures, protective cases, automotive parts.</li>
+    <li><strong>Post-Processing:</strong> Sands well, can be drilled and tapped. More resistant to chemicals than PLA-CF.</li>
+  </ul>
+
+  <div class="warning">
+    <strong>Note on Nozzle Size:</strong> 0.6&nbsp;mm hardened nozzles work particularly well with PETG-CF materials, reducing clogging risk and improving strength. Adjust line widths proportionally if using 0.6&nbsp;mm. The wider extrusion paths also reduce nozzle wear.
+  </div>
+
+  <h2>5. Troubleshooting PETG-CF</h2>
+  <ul>
+    <li><strong>Stringing:</strong> Lower temperature by 5°C, increase retraction to 1.5mm, ensure fan is at 0% for first 3 layers.</li>
+    <li><strong>Poor layer adhesion:</strong> Increase temperature to 255°C, reduce fan speed further, check for drafts.</li>
+    <li><strong>Warping (rare):</strong> Increase bed temp to 80°C, add brim, ensure no drafts in room.</li>
+    <li><strong>Under-extrusion:</strong> Increase flow ratio to 1.00-1.02, check for partial nozzle clog, increase temperature.</li>
+    <li><strong>Nozzle wear visible:</strong> Replace nozzle immediately. Continued use will cause dimensional issues.</li>
+  </ul>
+  </div>
+<script>
+if (window !== window.top) window.addEventListener('pageshow', () => window.parent.postMessage({ page: location.href }, '*'));
+</script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bambu Lab A1 – PETG-HF Manual</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+           margin: 0; line-height: 1.5; color: #222; }
+    .container { max-width: 1440px; margin: 0 auto; padding: 24px; }
+    h1, h2, h3, h4 { margin-top: 1.2em; margin-bottom: 0.4em; }
+    h1 { text-align: center; text-transform: uppercase; font-size: 24px; letter-spacing: 0.08em; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+    table { border-collapse: collapse; margin: 6px 0 16px 0; width: 100%; max-width: 780px; }
+    th, td { border: 1px solid #ddd; padding: 6px 8px; font-size: 13px; }
+    th { background: #f3f3f3; text-align: left; }
+    .note { font-size: 12px; color: #555; }
+
+    /* Navigation Styles */
+    .nav-bar { background: #2d3748; padding: 12px 20px;
+               display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+    .nav-bar a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 4px;
+                 font-size: 13px; transition: background 0.2s; }
+    .nav-bar a:hover { background: rgba(255,255,255,0.1); }
+    .nav-bar .home { background: #667eea; font-weight: 600; }
+    .nav-bar .compare { background: #f56565; font-weight: 600; }
+    .nav-divider { color: #718096; margin: 0 5px; }
+
+    @media (max-width: 1024px) { .container { max-width: 960px; } }
+    @media print { body { margin: 12mm; } .nav-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <a href="index.html" class="home">🏠 Home</a>
+    <a href="comparison.html" class="compare">📊 Compare All</a>
+    <span class="nav-divider">|</span>
+    <a href="PLA-Standard.html">PLA Standard</a>
+    <a href="PLA-Matte.html">PLA Matte</a>
+    <a href="PLA-Lite.html">PLA Lite</a>
+    <a href="PLA-HF.html">PLA-HF</a>
+    <a href="PLA-CF.html">PLA-CF</a>
+    <span class="nav-divider">|</span>
+    <a href="PETG-Generic.html">PETG</a>
+    <a href="PETG-HF-Settings.html">PETG-HF</a>
+    <a href="PETG-CF.html">PETG-CF</a>
+  </nav>
+
+  <div class="container">
+  <h1>Bambu Lab A1 – PETG-HF Manual</h1>
+  <p class="note">
+    Printer: <strong>Bambu Lab A1</strong>, 0.4&nbsp;mm nozzle, Textured PEI plate.<br />
+    Material: <strong>High-Flow PETG (PETG-HF)</strong>.<br />
+    <strong>⚙️ Optimized Profile:</strong> These settings are ChatGPT-optimized for <strong>accurate corners & curves, no stringing, no blobs</strong>.
+  </p>
+
+  <!-- FILAMENT -->
+  <h2>1. PETG-HF Filament Settings</h2>
+
+  <h3>1.1 Filament tab → Basic information</h3>
+  <table>
+    <tr><th>Field</th><th>Recommended value</th></tr>
+    <tr><td>Type</td><td>PETG</td></tr>
+    <tr><td>Diameter</td><td>1.75&nbsp;mm</td></tr>
+    <tr><td>Flow ratio</td><td>1.05</td></tr>
+    <tr><td>Density</td><td>1.27&nbsp;g/cm³ (typical)</td></tr>
+    <tr><td>Shrinkage</td><td>100&nbsp;%</td></tr>
+    <tr><td>Velocity Adaptation Factor</td><td>1</td></tr>
+  </table>
+
+  <h3>1.2 Filament tab → Print temperature</h3>
+  <table>
+    <tr><th>Field</th><th>Recommended value</th><th>Notes</th></tr>
+    <tr><td>Recommended nozzle temperature (min)</td><td>250&nbsp;°C</td><td>If stringing is already low.</td></tr>
+    <tr><td>Recommended nozzle temperature (max)</td><td>260&nbsp;°C</td><td>Good default.</td></tr>
+    <tr><td>First layer nozzle</td><td>250&nbsp;°C</td><td>Less initial ooze.</td></tr>
+    <tr><td>Textured PEI Plate – initial layer</td><td>70&nbsp;°C</td><td>Strong grip.</td></tr>
+    <tr><td>Textured PEI Plate – other layers</td><td>65&nbsp;°C</td><td>Helps release after cooling.</td></tr>
+  </table>
+
+  <h3>1.3 Cooling tab</h3>
+  <table>
+    <tr><th>Field</th><th>Recommended value</th><th>Notes</th></tr>
+    <tr><td>Special cooling – first layers</td><td>2–3 layers @ 0&nbsp;% fan</td><td>No fan until adhesion is secure.</td></tr>
+    <tr><td>Min fan speed threshold</td><td>0–20&nbsp;%</td><td>Very gentle background fan.</td></tr>
+    <tr><td>Max fan speed threshold</td><td>40&nbsp;%</td><td>PETG dislikes high airflow.</td></tr>
+    <tr><td>Keep fan always on</td><td>ON</td><td>But low speed.</td></tr>
+    <tr><td>Slow printing down for better layer cooling</td><td>ON</td><td>Important for overhangs.</td></tr>
+    <tr><td>Auxiliary part cooling fan</td><td>0&nbsp;%</td><td>Aux fan OFF for PETG-HF.</td></tr>
+  </table>
+
+  <h3>1.4 Setting Overrides tab → Retraction</h3>
+  <table>
+    <tr><th>Field</th><th>Recommended value</th></tr>
+    <tr><td>Length</td><td>1.2&nbsp;mm</td></tr>
+    <tr><td>Retraction speed</td><td>30&nbsp;mm/s</td></tr>
+    <tr><td>Retract when change layer</td><td>ON</td></tr>
+    <tr><td>Wipe while retracting</td><td>ON</td></tr>
+    <tr><td>Wipe distance</td><td>2&nbsp;mm</td></tr>
+    <tr><td>Long retraction when cut</td><td>ON, 18&nbsp;mm</td></tr>
+  </table>
+
+  <!-- PROCESS -->
+  <h2>2. PETG-HF Process Settings</h2>
+  <p class="note">
+    Duplicate your PLA profile, rename it (e.g. “PETG-HF A1”), then change the values below.
+  </p>
+
+  <h3>2.1 QUALITY tab</h3>
+  <h4>Layer height</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th><th>Notes</th></tr>
+    <tr><td>Layer height</td><td>0.16&nbsp;mm</td><td>Finer layers for better curves.</td></tr>
+    <tr><td>Initial layer height</td><td>0.22&nbsp;mm</td><td>Good first layer adhesion.</td></tr>
+  </table>
+
+  <h4>Line width</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Default</td><td>0.42&nbsp;mm</td></tr>
+    <tr><td>Initial layer</td><td>0.5&nbsp;mm</td></tr>
+    <tr><td>Outer wall</td><td>0.45&nbsp;mm</td></tr>
+    <tr><td>Inner wall</td><td>0.48&nbsp;mm</td></tr>
+    <tr><td>Top surface</td><td>0.42&nbsp;mm</td></tr>
+    <tr><td>Sparse infill</td><td>0.45&nbsp;mm</td></tr>
+    <tr><td>Internal solid infill</td><td>0.48&nbsp;mm</td></tr>
+    <tr><td>Support</td><td>0.42&nbsp;mm</td></tr>
+  </table>
+
+  <h4>Seam</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Seam position</td><td>Back</td></tr>
+    <tr><td>Seam placement away from overhangs</td><td>OFF</td></tr>
+    <tr><td>Smart scarf seam application</td><td>ON</td></tr>
+    <tr><td>Scarf application angle threshold</td><td>155°</td></tr>
+    <tr><td>Scarf around entire wall</td><td>OFF</td></tr>
+    <tr><td>Scarf steps</td><td>10</td></tr>
+    <tr><td>Scarf joint for inner walls</td><td>ON</td></tr>
+    <tr><td>Override filament scarf seam setting</td><td>OFF</td></tr>
+    <tr><td>Role-based wipe speed</td><td>ON</td></tr>
+  </table>
+
+  <h4>Precision</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th><th>Notes</th></tr>
+    <tr><td>Slice gap closing radius</td><td>0.049&nbsp;mm</td><td>Fine precision.</td></tr>
+    <tr><td>Resolution</td><td>0.012&nbsp;mm</td><td>Very fine for accurate curves.</td></tr>
+    <tr><td>Arc fitting</td><td>ON</td><td>Smooth arcs.</td></tr>
+    <tr><td>X-Y hole compensation</td><td>0&nbsp;mm</td><td>No compensation.</td></tr>
+    <tr><td>X-Y contour compensation</td><td>0&nbsp;mm</td><td>No compensation.</td></tr>
+    <tr><td>Auto circle contour-hole compensation</td><td>OFF</td><td></td></tr>
+    <tr><td>Elephant foot compensation</td><td>0.15&nbsp;mm</td><td>Reduces first layer bulge.</td></tr>
+    <tr><td>Precise Z height</td><td>OFF</td><td></td></tr>
+  </table>
+
+  <h4>Ironing</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Ironing Type</td><td>No ironing</td></tr>
+  </table>
+
+  <h4>Wall generator</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th><th>Notes</th></tr>
+    <tr><td>Wall generator</td><td>Arachne</td><td>Better for curves and variable widths.</td></tr>
+    <tr><td>Wall transitioning threshold angle</td><td>10°</td><td></td></tr>
+    <tr><td>Wall transitioning filter margin</td><td>25&nbsp;%</td><td></td></tr>
+    <tr><td>Wall transition length</td><td>100&nbsp;%</td><td></td></tr>
+    <tr><td>Wall distribution count</td><td>1</td><td></td></tr>
+    <tr><td>Minimum wall width</td><td>85&nbsp;%</td><td></td></tr>
+    <tr><td>Minimum feature size</td><td>25&nbsp;%</td><td></td></tr>
+  </table>
+
+  <h4>Advanced</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th><th>Notes</th></tr>
+    <tr><td>Order of walls</td><td>inner/outer</td><td>Better dimensional accuracy.</td></tr>
+    <tr><td>Print infill first</td><td>OFF</td><td></td></tr>
+    <tr><td>Bridge flow</td><td>1</td><td></td></tr>
+    <tr><td>Thick bridges</td><td>OFF</td><td></td></tr>
+    <tr><td>Only one wall on top surfaces</td><td>Top surfaces</td><td></td></tr>
+    <tr><td>Only one wall on first layer</td><td>OFF</td><td></td></tr>
+    <tr><td>Smooth speed discontinuity area</td><td>ON (coefficient: 80)</td><td>Smoother motion for curves.</td></tr>
+    <tr><td>Avoid crossing wall</td><td>ON</td><td></td></tr>
+    <tr><td>Avoid crossing wall – Max detour length</td><td>200&nbsp;mm or %</td><td>Increased for cleaner paths.</td></tr>
+    <tr><td>Avoid crossing wall – Includes support</td><td>ON</td><td></td></tr>
+    <tr><td>Smoothing wall speed along Z (experimental)</td><td>ON</td><td>Reduces artifacts on curves.</td></tr>
+  </table>
+
+  <h3>2.2 STRENGTH tab</h3>
+  <h4>Walls</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th><th>Notes</th></tr>
+    <tr><td>Wall loops</td><td>3</td><td>Extra wall for dimensional accuracy.</td></tr>
+    <tr><td>Embedding the wall into the infill</td><td>OFF</td><td></td></tr>
+    <tr><td>Detect thin wall</td><td>OFF (grayed out)</td><td>Disabled when using Arachne.</td></tr>
+  </table>
+
+  <h4>Top / bottom shells</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th><th>Notes</th></tr>
+    <tr><td>Top surface pattern</td><td>Monotonic</td><td></td></tr>
+    <tr><td>Top shell layers</td><td>6</td><td>Solid top surface.</td></tr>
+    <tr><td>Top shell thickness</td><td>1&nbsp;mm</td><td></td></tr>
+    <tr><td>Top paint penetration layers</td><td>6</td><td></td></tr>
+    <tr><td>Bottom surface pattern</td><td>Monotonic</td><td></td></tr>
+    <tr><td>Bottom shell layers</td><td>5</td><td></td></tr>
+    <tr><td>Bottom shell thickness</td><td>0&nbsp;mm (auto)</td><td></td></tr>
+    <tr><td>Bottom paint penetration layers</td><td>4</td><td></td></tr>
+    <tr><td>Internal solid infill pattern</td><td>Rectilinear</td><td></td></tr>
+  </table>
+
+  <h4>Sparse infill</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th><th>Notes</th></tr>
+    <tr><td>Sparse infill density</td><td><strong>30-40&nbsp;%</strong> (see guide below)</td><td><strong>Recommended balance</strong> of quality and efficiency. Use 100% only for solid parts. See infill guide for alternatives.</td></tr>
+    <tr><td>Fill multiline</td><td>1</td><td></td></tr>
+    <tr><td>Sparse infill pattern</td><td>Gyroid (recommended) or Rectilinear (100% only)</td><td>Use Gyroid for 15-50% infill, Rectilinear only for 100% solid.</td></tr>
+    <tr><td>Length of sparse infill anchor</td><td>400&nbsp;%</td><td></td></tr>
+    <tr><td>Maximum length of sparse infill anchor</td><td>20&nbsp;mm or %</td><td></td></tr>
+  </table>
+
+  <h4>⚙️ Infill Density Guide – Choose Based on Your Needs</h4>
+  <p class="note">
+    <strong>Important:</strong> The optimized profile uses 30-40% Gyroid infill as the default for best balance of quality, speed, and material usage.
+    Dimensional accuracy comes from wall settings, not infill. Adjust based on your specific needs below.
+  </p>
+
+  <table>
+    <tr><th>Infill %</th><th>Pattern</th><th>Use Case</th><th>Pros/Cons</th></tr>
+    <tr>
+      <td><strong>100%</strong></td>
+      <td>Rectilinear</td>
+      <td>Solid structural parts, no internal voids, parts to be machined/drilled</td>
+      <td>✅ Maximum strength & stability<br>❌ 3-5x longer print time<br>❌ 6-7x more filament<br>❌ Much heavier</td>
+    </tr>
+    <tr>
+      <td><strong>40-50%</strong></td>
+      <td>Gyroid</td>
+      <td>Load-bearing functional parts, mechanical components</td>
+      <td>✅ Excellent strength<br>✅ Good dimensional stability<br>✅ 40% faster than solid<br>✅ Saves 50-60% filament</td>
+    </tr>
+    <tr style="background: #d4edda;">
+      <td><strong>25-40%</strong></td>
+      <td>Gyroid / 3D Honeycomb</td>
+      <td><strong>RECOMMENDED:</strong> Precision parts, accurate curves, general functional parts</td>
+      <td>✅ Excellent balance<br>✅ Great dimensional accuracy<br>✅ 60-70% faster than solid<br>✅ Saves 60-75% filament<br>✅ Lighter weight</td>
+    </tr>
+    <tr>
+      <td><strong>15-25%</strong></td>
+      <td>Gyroid / Grid</td>
+      <td>General functional parts, everyday prints, prototypes</td>
+      <td>✅ Good strength<br>✅ Fast printing<br>✅ Economic filament use<br>⚠️ Slightly less rigid</td>
+    </tr>
+    <tr>
+      <td><strong>10-15%</strong></td>
+      <td>Grid / Lightning</td>
+      <td>Display models, decorative items, prototypes</td>
+      <td>✅ Very fast<br>✅ Minimal filament<br>✅ Very light<br>❌ Less structural strength</td>
+    </tr>
+  </table>
+
+  <p class="note">
+    <strong>💡 Pro Tip:</strong> Dimensional accuracy (precise corners, smooth curves) comes from your <strong>wall settings (3 walls), layer height (0.16mm), and slicer precision (Arachne, 0.012mm resolution)</strong> – NOT from infill density.
+    You can safely use <strong>25-40% infill</strong> and still get the same dimensional accuracy while saving significant time and material.
+  </p>
+
+  <p class="note">
+    <strong>⚙️ How to Adjust:</strong> In Bambu Studio, set "Sparse infill density" to 30-40% (default) and "Sparse infill pattern" to "Gyroid" for best results. Increase to 100% only for solid parts, and switch pattern to "Rectilinear" when using 100%.
+  </p>
+
+  <h4>Advanced (Strength)</h4>
+  <table>
+    <tr><th>Field</th><th>Suggested value</th></tr>
+    <tr><td>Infill/Wall overlap</td><td>15&nbsp;%</td></tr>
+    <tr><td>Infill direction</td><td>45°</td></tr>
+    <tr><td>Bridge direction</td><td>0°</td></tr>
+    <tr><td>Minimum sparse infill threshold</td><td>15&nbsp;mm²</td></tr>
+    <tr><td>Infill combination</td><td>OFF</td></tr>
+    <tr><td>Detect narrow internal solid infill</td><td>ON</td></tr>
+    <tr><td>Ensure vertical shell thickness</td><td>Enabled</td></tr>
+    <tr><td>Detect floating vertical shells</td><td>ON</td></tr>
+  </table>
+
+  <h3>2.3 SPEED tab</h3>
+  <h4>Initial layer speed</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Initial layer</td><td>30&nbsp;mm/s</td></tr>
+    <tr><td>Initial layer infill</td><td>70&nbsp;mm/s</td></tr>
+  </table>
+
+  <h4>Other layers speed</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Outer wall</td><td>100&nbsp;mm/s</td></tr>
+    <tr><td>Inner wall</td><td>180&nbsp;mm/s</td></tr>
+    <tr><td>Small perimeters</td><td>50&nbsp;%</td></tr>
+    <tr><td>Small perimeter threshold</td><td>0&nbsp;mm</td></tr>
+    <tr><td>Sparse infill</td><td>230&nbsp;mm/s</td></tr>
+    <tr><td>Internal solid infill</td><td>150&nbsp;mm/s</td></tr>
+    <tr><td>Vertical shell speed</td><td>80&nbsp;%</td></tr>
+    <tr><td>Top surface</td><td>80&nbsp;mm/s</td></tr>
+    <tr><td>Slow down for overhangs</td><td>ON</td></tr>
+    <tr><td>Overhang speed (10% / 25% / 50% / 75% / 100%)</td><td>60 / 30 / 10 / 10 / 10&nbsp;mm/s</td></tr>
+    <tr><td>Slow down by height</td><td>OFF</td></tr>
+    <tr><td>Bridge</td><td>45&nbsp;mm/s</td></tr>
+    <tr><td>Gap infill</td><td>200&nbsp;mm/s</td></tr>
+    <tr><td>Support</td><td>150&nbsp;mm/s</td></tr>
+    <tr><td>Support interface</td><td>80&nbsp;mm/s</td></tr>
+  </table>
+
+  <h4>Travel speed</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Travel</td><td>350&nbsp;mm/s</td></tr>
+  </table>
+
+  <h4>Acceleration</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Normal printing</td><td>3500&nbsp;mm/s²</td></tr>
+    <tr><td>Travel</td><td>5000&nbsp;mm/s²</td></tr>
+    <tr><td>Initial layer travel</td><td>4500&nbsp;mm/s²</td></tr>
+    <tr><td>Initial layer</td><td>400&nbsp;mm/s²</td></tr>
+    <tr><td>Outer wall</td><td>3000&nbsp;mm/s²</td></tr>
+    <tr><td>Inner wall</td><td>3000&nbsp;mm/s²</td></tr>
+    <tr><td>Top surface</td><td>1500&nbsp;mm/s²</td></tr>
+    <tr><td>Sparse infill</td><td>4500&nbsp;mm/s²</td></tr>
+  </table>
+
+  <h3>2.4 SUPPORT tab</h3>
+  <h4>Support settings</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Enable support</td><td>ON (when needed)</td></tr>
+    <tr><td>Type</td><td>tree(auto)</td></tr>
+    <tr><td>Style</td><td>Default</td></tr>
+    <tr><td>Threshold angle</td><td>25°</td></tr>
+    <tr><td>On build plate only</td><td>OFF</td></tr>
+    <tr><td>Support critical regions only</td><td>OFF</td></tr>
+    <tr><td>Remove small overhangs</td><td>ON</td></tr>
+  </table>
+
+  <h4>Raft</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Raft layers</td><td>0 layers</td></tr>
+  </table>
+
+  <h4>Support Advanced</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Initial layer density</td><td>90&nbsp;%</td></tr>
+    <tr><td>Initial layer expansion</td><td>-1&nbsp;mm</td></tr>
+    <tr><td>Support wall loops</td><td>-1</td></tr>
+    <tr><td>Top Z distance</td><td>0.16&nbsp;mm</td></tr>
+    <tr><td>Bottom Z distance</td><td>0.16&nbsp;mm</td></tr>
+    <tr><td>Base pattern</td><td>Default</td></tr>
+    <tr><td>Base pattern spacing</td><td>2.5&nbsp;mm</td></tr>
+    <tr><td>Pattern angle</td><td>0°</td></tr>
+    <tr><td>Top interface layers</td><td>2 layers</td></tr>
+    <tr><td>Interface pattern</td><td>Default</td></tr>
+    <tr><td>Top interface spacing</td><td>0.5&nbsp;mm</td></tr>
+    <tr><td>Normal Support expansion</td><td>0&nbsp;mm</td></tr>
+    <tr><td>Support/object xy distance</td><td>0.35&nbsp;mm</td></tr>
+    <tr><td>Z overrides X/Y</td><td>OFF</td></tr>
+    <tr><td>Support/object first layer gap</td><td>0.2&nbsp;mm</td></tr>
+    <tr><td>Max bridge length</td><td>0&nbsp;mm</td></tr>
+    <tr><td>Independent support layer height</td><td>ON</td></tr>
+  </table>
+
+  <h4>Tree Support</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Branch distance</td><td>5&nbsp;mm</td></tr>
+    <tr><td>Branch diameter</td><td>2&nbsp;mm</td></tr>
+    <tr><td>Branch angle</td><td>45°</td></tr>
+    <tr><td>Branch diameter angle</td><td>5°</td></tr>
+  </table>
+
+  <h3>2.5 OTHERS tab</h3>
+  <h4>Bed adhesion</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th><th>Notes</th></tr>
+    <tr><td>Skirt loops</td><td>0</td><td>No skirt needed.</td></tr>
+    <tr><td>Skirt height</td><td>1 layer</td><td></td></tr>
+    <tr><td>Brim type</td><td>Outer brim only</td><td>Reduced brim type.</td></tr>
+    <tr><td>Brim width</td><td>5&nbsp;mm</td><td>Adequate adhesion.</td></tr>
+    <tr><td>Brim-object gap</td><td>0.1&nbsp;mm</td><td></td></tr>
+  </table>
+
+  <h4>Prime tower</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Enable</td><td>ON (for multi-color)</td></tr>
+    <tr><td>Skip points</td><td>ON</td></tr>
+    <tr><td>Internal ribs</td><td>OFF</td></tr>
+    <tr><td>Width</td><td>35&nbsp;mm</td></tr>
+    <tr><td>Max speed</td><td>90&nbsp;mm/s</td></tr>
+    <tr><td>Brim width</td><td>3&nbsp;mm</td></tr>
+    <tr><td>Infill gap</td><td>100&nbsp;%</td></tr>
+    <tr><td>Rib wall</td><td>OFF</td></tr>
+  </table>
+
+  <h4>Flush options</h4>
+  <table>
+    <tr><th>Field</th><th>Optimized value</th></tr>
+    <tr><td>Flush into objects' infill</td><td>OFF</td></tr>
+    <tr><td>Flush into objects' support</td><td>ON</td></tr>
+  </table>
+
+  <!-- BABY STEP -->
+  <h2>3. Baby Step for PETG-HF</h2>
+  <p>
+    PETG-HF generally likes the nozzle slightly higher than PLA.
+  </p>
+  <ul>
+    <li>Typical range on Textured PEI: <strong>0.00 to +0.05&nbsp;mm</strong>.</li>
+    <li>If the first layer looks "smeared" and glossy, tap <strong>+</strong> a few clicks.</li>
+    <li>If the lines don't stick or look rounded, tap <strong>−</strong> a few clicks.</li>
+  </ul>
+
+  <!-- KEY OPTIMIZATIONS -->
+  <h2>4. Key Optimizations Summary</h2>
+  <p class="note">
+    These ChatGPT-optimized settings are specifically tuned for <strong>accurate corners, smooth curves, zero stringing, and no blobs</strong>. Here are the critical differences from standard PETG profiles:
+  </p>
+
+  <h3>Quality Improvements:</h3>
+  <ul>
+    <li><strong>Layer height 0.16 mm</strong> (vs 0.20 mm) – Finer resolution for better curve accuracy</li>
+    <li><strong>Resolution 0.012 mm</strong> – Very fine slicing precision for curves</li>
+    <li><strong>Wall generator: Arachne</strong> – Superior handling of variable line widths and curves</li>
+    <li><strong>Scarf steps: 10</strong> (vs 7) – Better seam quality, less visible</li>
+    <li><strong>Elephant foot compensation: 0.15 mm</strong> – Eliminates first layer bulge</li>
+  </ul>
+
+  <h3>Dimensional Accuracy:</h3>
+  <ul>
+    <li><strong>3 wall loops</strong> (vs 2) – Extra perimeter for better dimensional accuracy</li>
+    <li><strong>Infill: 30-40% Gyroid (default)</strong> – Optimal balance of quality, speed, and material usage. Use 100% solid only for parts requiring no internal voids</li>
+    <li><strong>Order of walls: inner/outer</strong> – Prints inner walls first for better accuracy</li>
+    <li><strong>Avoid crossing wall max detour: 200 mm</strong> – Cleaner travel paths, less stringing</li>
+  </ul>
+
+  <h3>Motion Quality:</h3>
+  <ul>
+    <li><strong>Smooth speed discontinuity (coefficient 80)</strong> – Reduces jerky motion on curves</li>
+    <li><strong>Smoothing wall speed along Z</strong> – Experimental feature for better surface quality</li>
+    <li><strong>Controlled accelerations</strong> – Balanced for speed and quality</li>
+  </ul>
+
+  <h3>Recommended For:</h3>
+  <ul>
+    <li>Parts requiring tight tolerances (±0.1 mm or better)</li>
+    <li>Objects with complex curves and organic shapes</li>
+    <li>Functional parts needing smooth, accurate surfaces</li>
+    <li>Prints where stringing and blobs are unacceptable</li>
+    <li>Engineering prototypes and production parts</li>
+  </ul>
+
+  <h3>Infill Recommendation by Part Type:</h3>
+  <table>
+    <tr><th>Part Type</th><th>Recommended Infill</th><th>Why</th></tr>
+    <tr style="background: #d4edda;">
+      <td>Precision functional parts (gears, brackets, mounts)</td>
+      <td><strong>25-40% Gyroid</strong></td>
+      <td>✅ Best balance – maintains dimensional accuracy while being practical</td>
+    </tr>
+    <tr>
+      <td>Display models, prototypes for fit testing</td>
+      <td><strong>15-25% Gyroid</strong></td>
+      <td>Fast and economical, adequate for non-structural uses</td>
+    </tr>
+    <tr>
+      <td>Load-bearing structural parts</td>
+      <td><strong>40-50% Gyroid</strong></td>
+      <td>Excellent strength without the extreme cost of 100%</td>
+    </tr>
+    <tr>
+      <td>Parts to be machined/drilled, water-tight pressure vessels</td>
+      <td><strong>100% Rectilinear</strong></td>
+      <td>Zero internal voids essential for these applications</td>
+    </tr>
+  </table>
+
+  <p class="note">
+    <strong>⚠️ Note About 100% Solid Infill:</strong> Only use 100% solid infill when absolutely necessary:
+  </p>
+  <ul class="note">
+    <li><strong>Print Time:</strong> 3-5x longer than 30-40% infill</li>
+    <li><strong>Filament Cost:</strong> Uses 6-7x more material than 15% infill</li>
+    <li><strong>Weight:</strong> Parts will be significantly heavier</li>
+    <li><strong>When Needed:</strong> Parts with no internal voids (machining, pressure vessels) or extreme load-bearing requirements</li>
+  </ul>
+
+  <p class="note">
+    <strong>💡 Recommended Workflow:</strong> The default <strong>30-40% Gyroid infill</strong> provides excellent dimensional accuracy (walls determine dimensions, not infill) while being practical for time and material usage. Only increase to 100% if your specific application absolutely requires solid interior (parts to be machined, drilled, or pressure vessels).
+  </p>
+  </div>
+<script>
+if (window !== window.top) window.addEventListener('pageshow', () => window.parent.postMessage({ page: location.href }, '*'));
+</script>
+</body>
+</html>

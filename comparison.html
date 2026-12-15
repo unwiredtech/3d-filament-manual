@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material Comparison – Bambu Lab A1</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: #cbd5e0;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 20px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .back-link:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .intro {
+      background: #f7fafc;
+      padding: 20px;
+      border-left: 4px solid #667eea;
+      margin-bottom: 30px;
+      border-radius: 4px;
+    }
+
+    .intro p {
+      margin: 0;
+      color: #4a5568;
+      line-height: 1.6;
+    }
+
+    .comparison-section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      color: #2d3748;
+      margin: 0 0 15px 0;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #667eea;
+      display: inline-block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      min-width: 900px;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+
+    th {
+      background: #1a202c;
+      color: white;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    th:first-child {
+      border-radius: 8px 0 0 0;
+      width: 180px;
+    }
+
+    th:last-child {
+      border-radius: 0 8px 0 0;
+    }
+
+    th.pla-col {
+      background: #2c5282;
+      border-left: 3px solid #4299e1;
+    }
+
+    th.petg-col {
+      background: #742a2a;
+      border-left: 3px solid #fc8181;
+    }
+
+    tr:hover {
+      background: #f7fafc;
+    }
+
+    .material-col {
+      font-weight: 600;
+      color: #2d3748;
+      background: #f7fafc;
+    }
+
+    td.pla-col {
+      background: #ebf4ff;
+    }
+
+    td.petg-col {
+      background: #fff5f5;
+    }
+
+    .highlight {
+      background: #fef5e7;
+      font-weight: 600;
+      color: #744210;
+    }
+
+    .warning {
+      background: #fed7d7;
+      color: #742a2a;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .badge.low { background: #c6f6d5; color: #22543d; }
+    .badge.medium { background: #fef5e7; color: #744210; }
+    .badge.high { background: #fed7d7; color: #742a2a; }
+    .badge.speed { background: #bee3f8; color: #2c5282; }
+
+    .emphasis {
+      background: linear-gradient(120deg, #fef5e7 0%, #fed7d7 100%);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 30px 0;
+      border-left: 4px solid #f56565;
+    }
+
+    .emphasis h3 {
+      margin: 0 0 15px 0;
+      color: #742a2a;
+      font-size: 18px;
+    }
+
+    .emphasis ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #4a5568;
+    }
+
+    .emphasis li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .emphasis strong {
+      color: #2d3748;
+    }
+
+    footer {
+      background: #2d3748;
+      color: #cbd5e0;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    @media print {
+      body { background: white; }
+      .container { box-shadow: none; }
+      .back-link { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .content { padding: 15px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 Material Settings Comparison</h1>
+      <p class="subtitle">Quick reference guide for all Bambu Lab A1 materials</p>
+      <a href="index.html" class="back-link">← Back to Material Library</a>
+    </header>
+
+    <div class="content">
+      <div class="intro">
+        <p><strong>Quick Reference:</strong> This page highlights the critical differences between all supported materials. Pay special attention to flow rate, temperature, and cooling settings as these are the most common adjustments needed between materials.</p>
+        <p style="margin-top: 10px;"><strong>Note:</strong> All temperatures listed are for <strong>Textured PEI plate</strong>. Using a different build plate? Check the <a href="build-plates.html" style="color: #667eea; font-weight: 600;">Build Plate Guide</a> for temperature adjustments.</p>
+      </div>
+
+      <!-- CRITICAL SETTINGS EMPHASIS -->
+      <div class="emphasis">
+        <h3>⚠️ Critical Settings to Watch</h3>
+        <ul>
+          <li><strong>Flow Rate:</strong> Incorrect flow causes under/over-extrusion. Matte & CF need less, Lite needs more.</li>
+          <li><strong>Temperature:</strong> Too cold = layer splitting, too hot = stringing. CF materials need hardened nozzles!</li>
+          <li><strong>Cooling:</strong> PLA wants high cooling, PETG wants minimal. Over-cooling PETG causes layer adhesion failure.</li>
+          <li><strong>Hardened Nozzle:</strong> PLA-CF and PETG-CF will destroy brass nozzles rapidly. Use hardened steel only!</li>
+          <li><strong>Speed:</strong> HF (High Flow) variants can run much faster. CF variants should run slower to reduce wear.</li>
+        </ul>
+      </div>
+
+      <!-- MAIN COMPARISON TABLE -->
+      <div class="comparison-section">
+        <h2 class="section-title">Main Settings Comparison</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Setting</th>
+                <th class="pla-col">PLA Standard</th>
+                <th class="pla-col">PLA Matte</th>
+                <th class="pla-col">PLA Lite</th>
+                <th class="pla-col">PLA-HF</th>
+                <th class="pla-col">PLA-CF</th>
+                <th class="petg-col">PETG Standard</th>
+                <th class="petg-col">PETG-HF</th>
+                <th class="petg-col">PETG-CF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="material-col">Flow Ratio</td>
+                <td>1.02</td>
+                <td class="highlight">0.98–1.00</td>
+                <td class="highlight">1.05–1.08</td>
+                <td>1.00–1.02</td>
+                <td class="highlight">0.96–0.98</td>
+                <td>1.00–1.03</td>
+                <td>1.05</td>
+                <td class="highlight">0.98–1.00</td>
+              </tr>
+              <tr>
+                <td class="material-col">Density (g/cm³)</td>
+                <td>1.26</td>
+                <td>1.24</td>
+                <td class="highlight">0.85</td>
+                <td>1.26</td>
+                <td class="highlight">1.35</td>
+                <td>~1.27</td>
+                <td>1.27</td>
+                <td class="highlight">1.40</td>
+              </tr>
+              <tr>
+                <td class="material-col">Nozzle Temp (°C)</td>
+                <td>200–205</td>
+                <td>205–215</td>
+                <td class="highlight">195–205</td>
+                <td>205–215</td>
+                <td>200–210</td>
+                <td>235–250</td>
+                <td class="highlight">250–260</td>
+                <td>245–255</td>
+              </tr>
+              <tr>
+                <td class="material-col">Bed Temp Initial (°C)</td>
+                <td>70</td>
+                <td>70</td>
+                <td class="highlight">65</td>
+                <td>70</td>
+                <td>70</td>
+                <td>70</td>
+                <td>70</td>
+                <td class="highlight">75</td>
+              </tr>
+              <tr>
+                <td class="material-col">Bed Temp Other (°C)</td>
+                <td>65</td>
+                <td>65</td>
+                <td class="highlight">60</td>
+                <td>65</td>
+                <td>65</td>
+                <td>65</td>
+                <td>65</td>
+                <td class="highlight">70</td>
+              </tr>
+              <tr>
+                <td class="material-col">First Layers No Fan</td>
+                <td>1 layer</td>
+                <td>1 layer</td>
+                <td>1 layer</td>
+                <td>1 layer</td>
+                <td class="highlight">2 layers</td>
+                <td class="highlight">2–3 layers</td>
+                <td class="highlight">2–3 layers</td>
+                <td class="highlight">3 layers</td>
+              </tr>
+              <tr>
+                <td class="material-col">Max Fan Speed</td>
+                <td>100%</td>
+                <td>100%</td>
+                <td>100%</td>
+                <td>100%</td>
+                <td class="highlight">80%</td>
+                <td class="highlight">30–40%</td>
+                <td class="highlight">40%</td>
+                <td class="highlight">30%</td>
+              </tr>
+              <tr>
+                <td class="material-col">Aux Fan</td>
+                <td>100%</td>
+                <td>100%</td>
+                <td>100%</td>
+                <td>100%</td>
+                <td class="highlight">80%</td>
+                <td class="highlight">0%</td>
+                <td class="highlight">0%</td>
+                <td class="highlight">0%</td>
+              </tr>
+              <tr>
+                <td class="material-col">Retraction Length (mm)</td>
+                <td>0.8</td>
+                <td>0.8</td>
+                <td class="highlight">1.0</td>
+                <td>0.8</td>
+                <td>0.8</td>
+                <td>1.0–1.2</td>
+                <td>1.2</td>
+                <td>1.2</td>
+              </tr>
+              <tr>
+                <td class="material-col">Retraction Speed (mm/s)</td>
+                <td>40</td>
+                <td>40</td>
+                <td class="highlight">35</td>
+                <td class="highlight">45</td>
+                <td>40</td>
+                <td>25–30</td>
+                <td>30</td>
+                <td>30</td>
+              </tr>
+              <tr>
+                <td class="material-col">Hardened Nozzle Required</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td class="warning">⚠️ YES</td>
+                <td>No</td>
+                <td>No</td>
+                <td class="warning">⚠️ YES</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SPEED COMPARISON -->
+      <div class="comparison-section">
+        <h2 class="section-title">Speed Settings Comparison</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Speed Setting</th>
+                <th class="pla-col">PLA Standard</th>
+                <th class="pla-col">PLA Matte</th>
+                <th class="pla-col">PLA Lite</th>
+                <th class="pla-col">PLA-HF</th>
+                <th class="pla-col">PLA-CF</th>
+                <th class="petg-col">PETG Standard</th>
+                <th class="petg-col">PETG-HF</th>
+                <th class="petg-col">PETG-CF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="material-col">Outer Wall (mm/s)</td>
+                <td>150</td>
+                <td>130–140</td>
+                <td>100–120</td>
+                <td class="highlight">180–200 <span class="badge speed">FAST</span></td>
+                <td>100–120</td>
+                <td>80–100</td>
+                <td class="highlight">100 <span class="badge speed">OPTIMIZED</span></td>
+                <td>80–100</td>
+              </tr>
+              <tr>
+                <td class="material-col">Inner Wall (mm/s)</td>
+                <td>230</td>
+                <td>230</td>
+                <td>180</td>
+                <td class="highlight">280 <span class="badge speed">FAST</span></td>
+                <td>180–200</td>
+                <td>150–180</td>
+                <td>180</td>
+                <td>150–170</td>
+              </tr>
+              <tr>
+                <td class="material-col">Sparse Infill (mm/s)</td>
+                <td>350</td>
+                <td>350</td>
+                <td>250</td>
+                <td class="highlight">400 <span class="badge speed">FAST</span></td>
+                <td>280</td>
+                <td>200–230</td>
+                <td>230</td>
+                <td>200–230</td>
+              </tr>
+              <tr>
+                <td class="material-col">Top Surface (mm/s)</td>
+                <td>160</td>
+                <td>160</td>
+                <td>140</td>
+                <td class="highlight">180 <span class="badge speed">FAST</span></td>
+                <td>100–120</td>
+                <td>60–80</td>
+                <td>80</td>
+                <td>70–80</td>
+              </tr>
+              <tr>
+                <td class="material-col">Travel (mm/s)</td>
+                <td>700</td>
+                <td>700</td>
+                <td>700</td>
+                <td>700</td>
+                <td>700</td>
+                <td>250–300</td>
+                <td>350</td>
+                <td>300–350</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RECOMMENDED LAYER HEIGHTS -->
+      <div class="comparison-section">
+        <h2 class="section-title">Quality Settings Comparison</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Quality Setting</th>
+                <th class="pla-col">PLA Standard</th>
+                <th class="pla-col">PLA Matte</th>
+                <th class="pla-col">PLA Lite</th>
+                <th class="pla-col">PLA-HF</th>
+                <th class="pla-col">PLA-CF</th>
+                <th class="petg-col">PETG Standard</th>
+                <th class="petg-col">PETG-HF</th>
+                <th class="petg-col">PETG-CF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="material-col">Layer Height (mm)</td>
+                <td>0.12</td>
+                <td>0.12</td>
+                <td class="highlight">0.16</td>
+                <td class="highlight">0.16</td>
+                <td class="highlight">0.16–0.20</td>
+                <td>0.20</td>
+                <td class="highlight">0.16</td>
+                <td>0.20</td>
+              </tr>
+              <tr>
+                <td class="material-col">Wall Loops</td>
+                <td>2</td>
+                <td>2</td>
+                <td>2</td>
+                <td>2</td>
+                <td class="highlight">3</td>
+                <td>2</td>
+                <td class="highlight">3</td>
+                <td class="highlight">3</td>
+              </tr>
+              <tr>
+                <td class="material-col">Infill Density (%)</td>
+                <td>15</td>
+                <td>15</td>
+                <td class="highlight">20</td>
+                <td>15</td>
+                <td class="highlight">20</td>
+                <td>15</td>
+                <td class="highlight">100* or 25-40</td>
+                <td class="highlight">25</td>
+              </tr>
+              <tr>
+                <td class="material-col">Top Shell Layers</td>
+                <td>5</td>
+                <td>5</td>
+                <td>5</td>
+                <td>5</td>
+                <td>5</td>
+                <td>4</td>
+                <td>4</td>
+                <td>5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 10px; color: #4a5568; font-size: 13px;">
+          <strong>*PETG-HF Infill Note:</strong> Default profile uses 100% (solid) for maximum stability, but 25-40% Gyroid is recommended for most parts to save significant print time and filament while maintaining dimensional accuracy. See PETG-HF manual for detailed infill guide.
+        </p>
+      </div>
+
+      <!-- KEY CHARACTERISTICS -->
+      <div class="comparison-section">
+        <h2 class="section-title">Material Characteristics & Use Cases</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Key Features</th>
+                <th>Best For</th>
+                <th>Special Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="material-col">PLA Standard</td>
+                <td>Easy to print, great finish, minimal warping</td>
+                <td>General purpose, prototypes, decorative items</td>
+                <td>Best beginner material</td>
+              </tr>
+              <tr>
+                <td class="material-col">PLA Matte</td>
+                <td>Non-glossy finish, professional look</td>
+                <td>Display models, professional prototypes</td>
+                <td>Needs slightly higher temp than standard PLA</td>
+              </tr>
+              <tr>
+                <td class="material-col">PLA Lite</td>
+                <td>~50% lighter, foamed structure</td>
+                <td>Drones, RC models, weight-critical applications</td>
+                <td class="warning">Weaker than standard PLA – increase infill</td>
+              </tr>
+              <tr>
+                <td class="material-col">PLA-HF</td>
+                <td>High speed capable, excellent flow</td>
+                <td>Fast prototyping, large prints</td>
+                <td>Speed optimized – can run 30-50% faster</td>
+              </tr>
+              <tr>
+                <td class="material-col">PLA-CF</td>
+                <td>Stiff, dimensionally stable, matte finish</td>
+                <td>Functional parts, jigs, fixtures, drone frames</td>
+                <td class="warning">REQUIRES HARDENED NOZZLE – Very abrasive</td>
+              </tr>
+              <tr>
+                <td class="material-col">PETG Standard</td>
+                <td>Durable, impact resistant, chemical resistant</td>
+                <td>Functional parts, containers, mechanical parts</td>
+                <td>Minimal cooling required – over-cooling causes issues</td>
+              </tr>
+              <tr>
+                <td class="material-col">PETG-HF</td>
+                <td>ChatGPT-optimized for accuracy & curves, 3 walls, flexible infill</td>
+                <td>Precision parts, accurate curves, tight tolerances</td>
+                <td class="highlight">OPTIMIZED: 0.16mm layers, Arachne, 25-40% infill recommended (100% for solid parts)</td>
+              </tr>
+              <tr>
+                <td class="material-col">PETG-CF</td>
+                <td>Tough + rigid, excellent dimensional stability</td>
+                <td>High-performance functional parts, tools</td>
+                <td class="warning">REQUIRES HARDENED NOZZLE – Best strength/stiffness combo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- QUICK SELECTION GUIDE -->
+      <div class="emphasis">
+        <h3>🎯 Quick Selection Guide</h3>
+        <ul>
+          <li><strong>New to 3D printing?</strong> Start with PLA Standard – easiest and most forgiving.</li>
+          <li><strong>Need strength & durability?</strong> Use PETG Standard or PETG-CF for functional parts.</li>
+          <li><strong>Need rigidity & dimensional accuracy?</strong> PLA-CF or PETG-CF (hardened nozzle required!).</li>
+          <li><strong>Weight is critical?</strong> PLA Lite is ~50% lighter but needs higher infill for strength.</li>
+          <li><strong>Speed is priority?</strong> PLA-HF or PETG-HF can run significantly faster.</li>
+          <li><strong>Professional appearance?</strong> PLA Matte gives excellent non-glossy finish.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <footer>
+      <p>Material Comparison Guide – Bambu Lab A1 – December 2025</p>
+      <p>Always cross-reference with your specific filament manufacturer's recommendations</p>
+    </footer>
+  </div>
+<script>
+if (window !== window.top) window.addEventListener('pageshow', () => window.parent.postMessage({ page: location.href }, '*'));
+</script>
+</body>
+</html>

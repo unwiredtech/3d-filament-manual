@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Bambu filament should I use?</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 20px; background: #f4f5f8; color: #1a202c; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; }
+  .sub { color: #4a5568; margin: 0 0 18px; }
+  .back { display: inline-block; margin-bottom: 14px; color: #5a67d8; text-decoration: none; }
+  .note { background: #fffbea; border-left: 4px solid #ecc94b; padding: 10px 14px; margin: 0 0 18px; border-radius: 4px; }
+  .scroll { overflow-x: auto; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  table { border-collapse: collapse; width: 100%; min-width: 980px; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; font-size: 14px; }
+  th { background: #2d3748; color: white; position: sticky; top: 0; }
+  tr.tier td { font-weight: 700; color: white; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  .t1 td { background: #38a169; } .t2 td { background: #3182ce; } .t3 td { background: #805ad5; }
+  .t4 td { background: #dd6b20; } .t5 td { background: #c53030; }
+  .bar { display: inline-block; width: 70px; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; vertical-align: middle; }
+  .bar i { display: block; height: 100%; background: #5a67d8; }
+  .yes { color: #c05621; font-weight: 600; } .no { color: #718096; }
+  a.mat { font-weight: 600; color: #2b6cb0; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to Material Library</a>
+  <h1>Which Bambu filament should I use?</h1>
+  <p class="sub">From basic to engineering. Start at the top; move down only when the part needs it.</p>
+  <p class="note"><b>Open printers (A1, A1 mini, P1P):</b> stay away from ASA, PC and nylon (they warp without an enclosed chamber). Everything else works if you have the nozzle it needs. The bars are rough guides, not lab numbers; check the Bambu Lab datasheet for the exact filament.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th>Material</th><th>Strength</th><th>Heat resistance</th><th>Ease</th>
+      <th>Enclosure</th><th>Dry first</th><th>Hardened nozzle</th><th>Use it for</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  </div>
+</div>
+<script>
+// [name, strength 1-5, heat 1-5, ease 1-5, enclosure, dry, hardened, use]
+const TIERS = [
+  ["t1", "1 · Basic — everyday printing", [
+    ["PLA Basic", 2, 1, 5, 0, 0, 0, "Prototypes, models, display pieces. The default."],
+    ["PLA Matte", 2, 1, 5, 0, 0, 0, "Same as Basic with a matte finish that hides layer lines."],
+    ["PLA Lite", 2, 1, 5, 0, 0, 0, "Cheaper PLA for big or throwaway prints."]
+  ]],
+  ["t2", "2 · Tougher — functional parts", [
+    ["PLA Tough+", 3, 1, 4, 0, 0, 0, "Clips, brackets and jigs that need to take a knock."],
+    ["PETG Basic", 3, 2, 4, 0, 1, 0, "Parts in warm places, water contact, snap fits."],
+    ["PETG HF", 3, 2, 4, 0, 1, 0, "PETG that prints faster (high flow)."]
+  ]],
+  ["t3", "3 · Flexible — TPU", [
+    ["TPU 95A HF", 3, 2, 3, 0, 1, 0, "Gaskets, feet, bumpers. Easiest TPU to print."],
+    ["TPU 95A", 3, 2, 3, 0, 1, 0, "Same use as 95A HF, printed slower."],
+    ["TPU 90A", 3, 2, 2, 0, 1, 0, "Softer grips and wearable parts."],
+    ["TPU 85A", 3, 2, 1, 0, 1, 0, "Very soft and rubbery. Slow; needs a high-flow nozzle."]
+  ]],
+  ["t4", "4 · Outdoor, heat & stiff — ASA needs an enclosed printer", [
+    ["ASA", 3, 3, 3, 1, 1, 0, "Outdoor parts, car interior, anything left in the sun."],
+    ["PETG-CF", 4, 3, 3, 0, 1, 1, "Stiff, matte parts that stay straight."],
+    ["PLA-CF", 4, 1, 3, 0, 1, 1, "Stiff, light fixtures and drone frames at PLA ease."]
+  ]],
+  ["t5", "5 · Engineering — enclosed printer, dry filament", [
+    ["PC", 4, 4, 2, 1, 1, 0, "Strong, heat-tolerant parts."],
+    ["PA6-GF", 5, 5, 1, 1, 1, 1, "Stiff nylon for gears, brackets and tools."],
+    ["PAHT-CF", 5, 5, 1, 1, 1, 1, "High-heat nylon for the toughest functional parts."]
+  ]]
+];
+
+if (window !== window.top) window.addEventListener('pageshow', () => window.parent.postMessage({ page: location.href }, '*'));
+
+function bar(n) { return '<span class="bar"><i style="width:' + n * 20 + '%"></i></span>'; }
+function flag(v) { return v ? '<span class="yes">Yes</span>' : '<span class="no">No</span>'; }
+
+const body = document.getElementById("rows");
+TIERS.forEach(([cls, title, mats]) => {
+  const head = body.insertRow();
+  head.className = "tier " + cls;
+  const cell = head.insertCell();
+  cell.colSpan = 8;
+  cell.textContent = title;
+  mats.forEach(([name, str, heat, ease, enc, dry, hard, use]) => {
+    const row = body.insertRow();
+    row.insertCell().innerHTML = '<span class="mat">' + name + '</span>';
+    row.insertCell().innerHTML = bar(str);
+    row.insertCell().innerHTML = bar(heat);
+    row.insertCell().innerHTML = bar(ease);
+    row.insertCell().innerHTML = flag(enc);
+    row.insertCell().innerHTML = flag(dry);
+    row.insertCell().innerHTML = flag(hard);
+    row.insertCell().textContent = use;
+  });
+});
+</script>
+</body>
+</html>

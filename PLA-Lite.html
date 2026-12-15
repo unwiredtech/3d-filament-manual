@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bambu Lab A1 – PLA Lite Manual</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+           margin: 0; line-height: 1.5; color: #222; }
+    .container { max-width: 1440px; margin: 0 auto; padding: 24px; }
+    h1, h2, h3, h4 { margin-top: 1.2em; margin-bottom: 0.4em; }
+    h1 { text-align: center; text-transform: uppercase; font-size: 24px; letter-spacing: 0.08em; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+    table { border-collapse: collapse; margin: 6px 0 16px 0; width: 100%; max-width: 780px; }
+    th, td { border: 1px solid #ddd; padding: 6px 8px; font-size: 13px; }
+    th { background: #f3f3f3; text-align: left; }
+    .note { font-size: 12px; color: #555; }
+    .diff { background: #fff3cd; }
+
+    /* Navigation Styles */
+    .nav-bar { background: #2d3748; padding: 12px 20px;
+               display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+    .nav-bar a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 4px;
+                 font-size: 13px; transition: background 0.2s; }
+    .nav-bar a:hover { background: rgba(255,255,255,0.1); }
+    .nav-bar .home { background: #667eea; font-weight: 600; }
+    .nav-bar .compare { background: #f56565; font-weight: 600; }
+    .nav-divider { color: #718096; margin: 0 5px; }
+
+    @media (max-width: 1024px) { .container { max-width: 960px; } }
+    @media print { body { margin: 12mm; } .nav-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <a href="index.html" class="home">🏠 Home</a>
+    <a href="comparison.html" class="compare">📊 Compare All</a>
+    <span class="nav-divider">|</span>
+    <a href="PLA-Standard.html">PLA Standard</a>
+    <a href="PLA-Matte.html">PLA Matte</a>
+    <a href="PLA-Lite.html">PLA Lite</a>
+    <a href="PLA-HF.html">PLA-HF</a>
+    <a href="PLA-CF.html">PLA-CF</a>
+    <span class="nav-divider">|</span>
+    <a href="PETG-Generic.html">PETG</a>
+    <a href="PETG-HF-Settings.html">PETG-HF</a>
+    <a href="PETG-CF.html">PETG-CF</a>
+  </nav>
+
+  <div class="container">
+  <h1>Bambu Lab A1 – PLA Lite Manual</h1>
+  <p class="note">
+    Printer: <strong>Bambu Lab A1</strong>, 0.4&nbsp;mm nozzle, Textured PEI plate.<br />
+    Material: <strong>PLA Lite (Lightweight PLA)</strong> – foamed/lightweight filament, ~50% less weight.
+  </p>
+
+  <!-- FILAMENT SETTINGS -->
+  <h2>1. PLA Lite Filament Settings</h2>
+
+  <h3>1.1 Filament tab → Basic information</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr><td>Type</td><td>PLA</td><td>PLA Lite / Lightweight variant.</td></tr>
+    <tr><td>Diameter</td><td>1.75&nbsp;mm</td><td>Standard.</td></tr>
+    <tr class="diff"><td>Flow ratio</td><td>1.05–1.08</td><td>Lite needs more flow due to lower density.</td></tr>
+    <tr class="diff"><td>Density</td><td>0.85&nbsp;g/cm³</td><td>Much lighter than standard PLA (check manufacturer specs).</td></tr>
+    <tr><td>Shrinkage</td><td>100&nbsp;%</td><td>No scaling.</td></tr>
+    <tr><td>Velocity Adaptation Factor</td><td>1</td><td>Leave default.</td></tr>
+    <tr><td>Softening temperature</td><td>45&nbsp;°C</td><td>Info only.</td></tr>
+    <tr><td>Filament prime volume</td><td>30&nbsp;mm³</td><td>AMS/prime.</td></tr>
+    <tr><td>Filament ramming length</td><td>5&nbsp;mm</td><td>Default.</td></tr>
+  </table>
+
+  <h3>1.2 Filament tab → Print temperature</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Recommended nozzle temperature (min)</td><td>195&nbsp;°C</td><td>Lite often needs slightly lower temps.</td></tr>
+    <tr class="diff"><td>Recommended nozzle temperature (max)</td><td>205&nbsp;°C</td><td>Adjust based on manufacturer recommendation.</td></tr>
+    <tr><td>Textured PEI Plate – initial layer</td><td>65&nbsp;°C</td><td>Slightly lower bed temp for Lite.</td></tr>
+    <tr><td>Textured PEI Plate – other layers</td><td>60&nbsp;°C</td><td>Reduces warping risk.</td></tr>
+  </table>
+
+  <h3>1.3 Cooling tab</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr><td>Special cooling – first layers</td><td>1 layer @ 0&nbsp;% fan</td><td>No fan first layer.</td></tr>
+    <tr><td>Min fan speed threshold</td><td>50&nbsp;% (≥80&nbsp;s)</td><td>More cooling helps Lite.</td></tr>
+    <tr><td>Max fan speed threshold</td><td>100&nbsp;% (≤6&nbsp;s)</td><td>Full fan for tiny layers.</td></tr>
+    <tr><td>Keep fan always on</td><td>ON</td><td>Important for Lite's foamed structure.</td></tr>
+    <tr><td>Slow printing down for better layer cooling</td><td>ON</td><td>Prevents sagging.</td></tr>
+    <tr><td>Don't slow down outer walls</td><td>OFF</td><td>Allows slowing if needed.</td></tr>
+    <tr><td>Min print speed</td><td>20&nbsp;mm/s</td><td>Cooling floor speed.</td></tr>
+    <tr><td>Force cooling for overhangs & bridges</td><td>ON</td><td>Essential for Lite.</td></tr>
+    <tr><td>Cooling overhang threshold</td><td>50&nbsp;%</td><td>Angle to start extra fan.</td></tr>
+    <tr><td>Overhang threshold for participating cooling</td><td>100&nbsp;%</td><td>Default.</td></tr>
+    <tr><td>Fan speed for overhangs</td><td>100&nbsp;%</td><td>Max fan.</td></tr>
+    <tr><td>Pre start fan time</td><td>2&nbsp;s</td><td>Spin-up time.</td></tr>
+    <tr><td>Auxiliary part cooling fan</td><td>100&nbsp;%</td><td>Full Aux fan.</td></tr>
+  </table>
+
+  <h3>1.4 Setting Overrides tab → Retraction</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Length</td><td>1.0&nbsp;mm</td><td>Slightly more retraction for Lite.</td></tr>
+    <tr class="diff"><td>Retraction speed</td><td>35&nbsp;mm/s</td><td>Moderate speed for foamed filament.</td></tr>
+    <tr><td>Retract when change layer</td><td>ON</td><td>Prevents blobs.</td></tr>
+    <tr><td>Wipe while retracting</td><td>ON</td><td>Cleans nozzle.</td></tr>
+    <tr><td>Wipe distance</td><td>2&nbsp;mm</td><td>Pressure relief.</td></tr>
+    <tr><td>Long retraction when cut</td><td>ON, 18&nbsp;mm</td><td>For filament cuts (AMS).</td></tr>
+  </table>
+
+  <!-- PROCESS SETTINGS -->
+  <h2>2. PLA Lite Process Settings</h2>
+  <p class="note">
+    PLA Lite requires slower speeds and more careful tuning due to its foamed structure.
+  </p>
+
+  <h3>2.1 QUALITY tab</h3>
+  <h4>Layer height</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr><td>Layer height</td><td>0.16&nbsp;mm</td><td>Slightly thicker layers work well with Lite.</td></tr>
+    <tr><td>Initial layer height</td><td>0.20&nbsp;mm</td><td>Standard first layer.</td></tr>
+  </table>
+
+  <h4>Line width</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Default</td><td>0.42&nbsp;mm</td></tr>
+    <tr><td>Initial layer</td><td>0.50&nbsp;mm</td></tr>
+    <tr><td>Outer wall</td><td>0.42&nbsp;mm</td></tr>
+    <tr><td>Inner wall</td><td>0.42&nbsp;mm</td></tr>
+    <tr><td>Top surface</td><td>0.40&nbsp;mm</td></tr>
+    <tr><td>Sparse infill</td><td>0.45&nbsp;mm</td></tr>
+    <tr><td>Internal solid infill</td><td>0.42&nbsp;mm</td></tr>
+    <tr><td>Support</td><td>0.42&nbsp;mm</td></tr>
+  </table>
+
+  <h3>2.2 SPEED tab – Reduced speeds for PLA Lite</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr><td>Initial layer</td><td>40&nbsp;mm/s</td><td>Slower for adhesion.</td></tr>
+    <tr><td>Initial layer infill</td><td>80&nbsp;mm/s</td><td>Moderate speed.</td></tr>
+    <tr class="diff"><td>Outer wall</td><td>100–120&nbsp;mm/s</td><td>Slower for better surface quality.</td></tr>
+    <tr class="diff"><td>Inner wall</td><td>180&nbsp;mm/s</td><td>Reduced from standard PLA.</td></tr>
+    <tr class="diff"><td>Sparse infill</td><td>250&nbsp;mm/s</td><td>Slower for foamed material.</td></tr>
+    <tr class="diff"><td>Internal solid infill</td><td>150&nbsp;mm/s</td><td>Reduced speed.</td></tr>
+    <tr><td>Top surface</td><td>140&nbsp;mm/s</td><td>Moderate speed for good finish.</td></tr>
+    <tr><td>Bridge</td><td>50&nbsp;mm/s</td><td>Same as standard PLA.</td></tr>
+    <tr><td>Travel</td><td>700&nbsp;mm/s</td><td>Fast travel OK.</td></tr>
+  </table>
+
+  <h4>Acceleration</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Normal printing</td><td>3500&nbsp;mm/s²</td><td>Gentler acceleration.</td></tr>
+    <tr><td>Travel</td><td>5000&nbsp;mm/s²</td><td>Standard.</td></tr>
+    <tr><td>Initial layer</td><td>500&nbsp;mm/s²</td><td>Standard.</td></tr>
+    <tr class="diff"><td>Outer wall</td><td>2000&nbsp;mm/s²</td><td>Reduced for quality.</td></tr>
+    <tr><td>Inner wall</td><td>2500&nbsp;mm/s²</td><td>Moderate.</td></tr>
+    <tr><td>Top surface</td><td>1500&nbsp;mm/s²</td><td>Standard.</td></tr>
+    <tr><td>Sparse infill</td><td>4000&nbsp;mm/s²</td><td>Standard.</td></tr>
+  </table>
+
+  <h3>2.3 STRENGTH tab – Adjustments for Lite</h3>
+  <h4>Sparse infill</h4>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Notes</th></tr>
+    <tr class="diff"><td>Sparse infill density</td><td>20&nbsp;%</td><td>Higher density recommended for strength (Lite is already lightweight).</td></tr>
+    <tr><td>Sparse infill pattern</td><td>Gyroid or Grid</td><td>Good for lightweight materials.</td></tr>
+  </table>
+
+  <h3>2.4 Other settings</h3>
+  <p>
+    All other process settings (SUPPORT, OTHERS tabs) can follow the standard PLA profile with the adjustments noted above.
+    Refer to the <strong>PLA Standard Manual</strong> for complete details on support and other settings.
+  </p>
+
+  <!-- BABY STEP -->
+  <h2>3. Baby Step (Z-Offset) for PLA Lite</h2>
+  <p>
+    PLA Lite is more forgiving on first layer than standard PLA due to its softer structure.
+  </p>
+  <ol>
+    <li>Start a print and wait for levelling, wiping and purge line.</li>
+    <li>When the <strong>first real layer</strong> starts, tap the
+        <strong>bottom-right sliders icon</strong> on the A1 screen.</li>
+    <li>Open <strong>Baby Step</strong> (shows e.g. <code>+0.00&nbsp;mm</code>).</li>
+    <li>Tap <strong>−</strong> to move nozzle closer (fix gaps).</li>
+    <li>Tap <strong>+</strong> to move nozzle away (fix over-squish / dragging).</li>
+    <li>Adjust in 0.01–0.02&nbsp;mm steps until lines just fuse smoothly.</li>
+  </ol>
+  <p class="note">
+    Typical range for PLA Lite on Textured PEI: about −0.01 to −0.04&nbsp;mm from auto calibration.
+    Lite is more forgiving than standard PLA.
+  </p>
+
+  <h2>4. PLA Lite Specific Notes</h2>
+  <ul>
+    <li><strong>Weight Reduction:</strong> PLA Lite is approximately 50% lighter than standard PLA, making it ideal for drones, RC models, and weight-sensitive applications.</li>
+    <li><strong>Reduced Strength:</strong> The foamed structure means reduced mechanical strength compared to standard PLA. Increase infill density to compensate.</li>
+    <li><strong>Surface Finish:</strong> May have a slightly rougher or more matte appearance due to foaming agents.</li>
+    <li><strong>Temperature Sensitivity:</strong> Very sensitive to temperature - start at lower end (195°C) and increase only if needed.</li>
+    <li><strong>Stringing:</strong> More prone to stringing than standard PLA. Proper retraction settings are critical.</li>
+    <li><strong>Flow Calibration:</strong> Start with 1.05–1.08 flow ratio and calibrate. The lower density requires higher volumetric flow.</li>
+  </ul>
+  </div>
+<script>
+if (window !== window.top) window.addEventListener('pageshow', () => window.parent.postMessage({ page: location.href }, '*'));
+</script>
+</body>
+</html>
