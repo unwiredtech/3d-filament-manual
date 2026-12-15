@@ -286,6 +286,8 @@
       font-size: 13px;
     }
 
+    footer .donate { color: #fff; font-weight: 600; }
+
     .picker { padding: 20px 30px; text-align: center; border-bottom: 1px solid #e2e8f0; }
     .picker button { margin: 4px; padding: 10px 18px; border: 2px solid #e2e8f0; border-radius: 6px; background: white; font: inherit; font-weight: 600; cursor: pointer; }
     .picker button[aria-pressed="true"] { border-color: #667eea; background: #c3dafe; }
@@ -511,6 +513,8 @@
     <footer>
       <p>Bambu Lab Material Settings Library – Last updated: December 2026</p>
       <p>Always verify settings with your specific filament manufacturer's recommendations</p>
+      <p>Unofficial guide, not affiliated with Bambu Lab. Use at your own risk; we are not liable for printing issues.</p>
+      <p><a class="donate" href="https://ko-fi.com/massivepixel" target="_blank" rel="noopener noreferrer">☕ Support this guide on Ko-fi</a></p>
     </footer>
   </div>
   <script src="printers/materials.js"></script>
@@ -645,8 +649,9 @@
     // The A1 guide is visible in the HTML so it still reads without JavaScript.
     document.getElementById('guide-a1').hidden = true;
 
+    // First visit (or a stale saved value): open the A1 guide.
     const saved = savedPrinter();
-    if (Object.hasOwn(GUIDE, saved)) showPrinter(saved);
+    showPrinter(Object.hasOwn(GUIDE, saved) ? saved : 'a1');
   </script>
 </body>
 </html>
